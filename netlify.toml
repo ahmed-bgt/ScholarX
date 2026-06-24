@@ -1,0 +1,14 @@
+# Yes — Netlify needs this file in the deploy. Zip the whole "Home Page" folder so this file,
+# netlify/functions/gemini.js, HTML, and assets are all included. Then set GEMINI_API_KEY (secret)
+# in Netlify → Environment variables and redeploy.
+#
+# Local: from "Home Page", run `netlify dev` (one origin for static + functions).
+
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"

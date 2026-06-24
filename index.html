@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Scholar X" />
+  <title>Scholar X — Your AI Study Companion</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="index-landing.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav" id="landing-nav-header">
+    <div class="landing-nav__inner">
+      <a href="#" class="landing-nav__brand" aria-label="Scholar X home">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" fetchpriority="high" />
+        <span>Scholar X</span>
+      </a>
+
+      <ul class="landing-nav__links" aria-label="Primary">
+        <li><a href="#benefits" class="is-active">Benefits</a></li>
+        <li><a href="#features">Features</a></li>
+        <!-- <li><a href="#pricing">Pricing</a></li> -->
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ's</a></li>
+      </ul>
+
+      <div class="landing-nav__cta">
+        <a href="signup.html" class="landing-btn-pill landing-btn-pill--white">Get Started</a>
+        <button type="button" class="landing-nav__toggle" id="landing-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="landing-nav-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing-nav__drawer" id="landing-nav-drawer" aria-hidden="true">
+    <div class="landing-nav__drawer-backdrop" id="landing-nav-backdrop"></div>
+    <div class="landing-nav__drawer-panel">
+      <button type="button" class="landing-nav__drawer-close" id="landing-nav-close" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <ul class="landing-nav__drawer-links">
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#features">Features</a></li>
+        <!-- <li><a href="#pricing">Pricing</a></li> -->
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ's</a></li>
+        <li><a href="signup.html">Get Started</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <!-- <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li> -->
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <section class="landing-hero-band" aria-labelledby="hero-title">
+      <div class="landing-hero-stage">
+        <div class="landing-hero__content">
+          <div class="landing-waitlist">
+            <div class="landing-waitlist__faces" aria-hidden="true">
+              <span class="landing-waitlist__face">
+                <img src="Basketball pfp.jpeg" alt="" width="28" height="28" decoding="async" />
+              </span>
+              <span class="landing-waitlist__face">
+                <img src="waitlist-avatar-2.jpg" alt="" width="28" height="28" decoding="async" />
+              </span>
+              <span class="landing-waitlist__face">
+                <img src="waitlist-avatar-3.jpg" alt="" width="28" height="28" decoding="async" />
+              </span>
+            </div>
+            <span class="landing-waitlist__text">Join 50,000+ students on the waitlist</span>
+          </div>
+          <h1 class="landing-hero__title" id="hero-title">Excel in your studies, with AI by your side.</h1>
+          <p class="landing-hero__sub">
+            Scholar X is your intelligent study companion—learn smarter, stay organized, and reach your goals with plans and feedback tailored to you.
+          </p>
+          <button type="button" class="landing-hero__cta" id="landing-install-app">
+            Install app
+          </button>
+        </div>
+
+        <div class="landing-hero__phones" aria-hidden="true">
+          <div class="landing-phone landing-phone--left">
+            <div class="landing-phone__notch"></div>
+            <div class="landing-phone__screen">
+              <img
+                src="tutor.png"
+                alt=""
+                width="400"
+                height="850"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="landing-phone landing-phone--right">
+            <div class="landing-phone__notch"></div>
+            <div class="landing-phone__screen">
+              <img
+                src="home.png"
+                alt=""
+                width="400"
+                height="850"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="landing-phone landing-phone--center">
+            <div class="landing-phone__notch"></div>
+            <div class="landing-phone__screen">
+              <img
+                src="stats.png"
+                alt=""
+                width="400"
+                height="850"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="benefits">
+      <header class="landing-section__head">
+        <p class="landing-section__label">Benefits</p>
+        <h2 class="landing-section__title">Why students choose Scholar X</h2>
+        <p class="landing-section__sub">Less guesswork, more momentum—structure, accountability, and AI support that fits real student life.</p>
+      </header>
+      <div class="landing-benefits-grid">
+        <article class="landing-benefit-card">
+          <div class="landing-benefit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>Clear daily plans</h3>
+          <p>Morning, afternoon, and evening blocks so you always know the next best task—not a vague to-do list.</p>
+        </article>
+        <article class="landing-benefit-card">
+          <div class="landing-benefit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Progress you can see</h3>
+          <p>Track completion, streaks, and subject balance so motivation comes from evidence, not willpower alone.</p>
+        </article>
+        <article class="landing-benefit-card">
+          <div class="landing-benefit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>AI that adapts</h3>
+          <p>Get explanations, practice prompts, and schedule tweaks based on what you are actually struggling with.</p>
+        </article>
+        <article class="landing-benefit-card">
+          <div class="landing-benefit-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Built for integrity</h3>
+          <p>Guidance that supports your learning without replacing it—citations, originality checks, and honest study habits.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <header class="landing-section__head">
+        <p class="landing-section__label">Features</p>
+        <h2 class="landing-section__title">Everything you need to study smarter</h2>
+        <p class="landing-section__sub">From planning to review, Scholar X connects the tools you use every week into one calm workflow.</p>
+      </header>
+      <div class="landing-features-grid">
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>AI-powered study planning</h3>
+          <p>Personalized schedules based on your courses, deadlines, and energy—updated as your term changes.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Smart subject mastery</h3>
+          <p>Adaptive paths that spend more time on weak topics and lock in what you already know.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Performance analytics</h3>
+          <p>See study time, consistency, and outcomes so you can adjust before exams—not after.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <h3>Intelligent reminders</h3>
+          <p>Context-aware nudges for reviews, assignments, and exam windows—without notification spam.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Academic integrity</h3>
+          <p>Originality checks and citation help so you stay within your institution’s expectations.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="landing-feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <h3>Knowledge retention</h3>
+          <p>Spaced repetition and smart flashcards so material sticks past the next quiz.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- <section class="landing-section" id="pricing">
+      <header class="landing-section__head">
+        <p class="landing-section__label">Pricing</p>
+        <h2 class="landing-section__title">Plans that scale with your term</h2>
+        <p class="landing-section__sub">Start free, upgrade when you want deeper AI tutoring and analytics.</p>
+      </header>
+      <div class="landing-pricing-inner" id="landing-pricing" data-cycle="monthly">
+        <div class="landing-pricing-toggle">
+          <div class="landing-pricing-toggle__group" role="group" aria-label="Billing cycle">
+            <button type="button" class="landing-pricing-toggle__btn landing-pricing-toggle__btn--active" data-cycle="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="landing-pricing-toggle__btn" data-cycle="yearly" aria-pressed="false">Yearly</button>
+          </div>
+        </div>
+        <div class="landing-pricing-cards">
+          <article class="landing-pricing-card">
+            <h3>Core</h3>
+            <p class="landing-pricing-card__price"><span class="landing-pricing-amount" data-monthly="10" data-yearly="70">10</span><span>$</span></p>
+            <p class="landing-pricing-card__cycle"><span data-monthly>Billed monthly</span><span data-yearly>Billed yearly (save ~40%)</span></p>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 5 subjects</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Basic AI tutoring</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Study analytics</li>
+            </ul>
+            <a href="signup.html" class="landing-btn-pill landing-btn-pill--ghost">Get started</a>
+          </article>
+          <article class="landing-pricing-card landing-pricing-card--featured">
+            <span class="landing-pricing-card__badge">Best value</span>
+            <h3>Vision</h3>
+            <p class="landing-pricing-card__price"><span class="landing-pricing-amount" data-monthly="50" data-yearly="120">50</span><span>$</span></p>
+            <p class="landing-pricing-card__cycle"><span data-monthly>Billed monthly</span><span data-yearly>Billed yearly (save ~60%)</span></p>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited subjects</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Advanced AI tutoring</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Exam prep mode</li>
+            </ul>
+            <a href="signup.html" class="landing-btn-pill landing-btn-pill--white">Upgrade now</a>
+          </article>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="landing-section" id="testimonials">
+      <header class="landing-section__head">
+        <p class="landing-section__label">Testimonials</p>
+        <h2 class="landing-section__title">What our users say</h2>
+        <p class="landing-section__sub">Students use Scholar X to stay consistent, understand hard concepts, and walk into exams prepared.</p>
+      </header>
+      <div class="landing-reviews-grid">
+        <article class="landing-review-card">
+          <div class="landing-review-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="landing-review-quote">Scholar X changed how I study. The AI helped me spot weak areas and build a plan that actually matched my courses.</p>
+          <footer class="landing-review-author">
+            <span class="landing-review-avatar" aria-hidden="true">JH</span>
+            <div>
+              <cite class="landing-review-name">John Harris</cite>
+              <span class="landing-review-role">Computer Science</span>
+            </div>
+          </footer>
+        </article>
+        <article class="landing-review-card">
+          <div class="landing-review-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="landing-review-quote">Explanations are clear and the practice feels targeted. I spend less time stuck and more time actually learning.</p>
+          <footer class="landing-review-author">
+            <span class="landing-review-avatar" aria-hidden="true">ML</span>
+            <div>
+              <cite class="landing-review-name">Michael Lee</cite>
+              <span class="landing-review-role">Pre-med</span>
+            </div>
+          </footer>
+        </article>
+        <article class="landing-review-card landing-review-card--stat landing-review-card--stat-dark">
+          <p class="landing-review-stat-headline">Students use Scholar X to stay on track all term</p>
+          <p class="landing-review-stat-value">100k+</p>
+          <p class="landing-review-stat-label">Study sessions planned</p>
+        </article>
+        <article class="landing-review-card landing-review-card--stat landing-review-card--stat-accent">
+          <p class="landing-review-stat-headline">Reported confidence before exams</p>
+          <p class="landing-review-stat-value">92%</p>
+          <p class="landing-review-stat-label">Feel better prepared</p>
+        </article>
+        <article class="landing-review-card">
+          <div class="landing-review-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="landing-review-quote">It turned my intentions into a routine. My week is predictable and I’m not cramming every Sunday anymore.</p>
+          <footer class="landing-review-author">
+            <span class="landing-review-avatar" aria-hidden="true">SJ</span>
+            <div>
+              <cite class="landing-review-name">Sarah Johnson</cite>
+              <span class="landing-review-role">Engineering</span>
+            </div>
+          </footer>
+        </article>
+        <article class="landing-review-card">
+          <div class="landing-review-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="landing-review-quote">Balancing practice and class was chaos before. Scholar X fits around training and keeps my grades steady.</p>
+          <footer class="landing-review-author">
+            <span class="landing-review-avatar" aria-hidden="true">LB</span>
+            <div>
+              <cite class="landing-review-name">Laura Bennett</cite>
+              <span class="landing-review-role">Student athlete</span>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="faq">
+      <header class="landing-section__head">
+        <p class="landing-section__label">FAQ's</p>
+        <h2 class="landing-section__title">Common questions</h2>
+        <p class="landing-section__sub">Quick answers about Scholar X, your data, and how billing works.</p>
+      </header>
+      <div class="landing-faq-list">
+        <details class="landing-faq-item">
+          <summary>What is Scholar X?</summary>
+          <p>Scholar X is an AI study companion that helps you plan sessions, review concepts, and track progress across your courses—without replacing your own work.</p>
+        </details>
+        <details class="landing-faq-item">
+          <summary>How does Scholar X generate answers?</summary>
+          <p>Scholar X uses AI models trained to explain concepts, organize information, and support active learning.</p>
+        </details>
+        <details class="landing-faq-item">
+          <summary>Will Scholar X write my assignments?</summary>
+          <p>No. Scholar X is built to explain, quiz, and organize—not to submit work for you. Integrity tools help you cite sources and stay original.</p>
+        </details>
+        <details class="landing-faq-item">
+          <summary>Where is my data stored?</summary>
+          <p>We use industry-standard encryption and access controls. You can export or delete your account data from settings; details are in our <a href="privacy.html">privacy policy</a>.</p>
+        </details>
+        <details class="landing-faq-item">
+          <summary>Can Scholar X detect mistakes in my work?</summary>
+          <p>Scholar X can help you write more clearly and cite sources properly, but you are responsible for submitting original work.</p>
+        </details>
+        <!-- <details class="landing-faq-item">
+          <summary>Do you offer student discounts?</summary>
+          <p>We run seasonal offers and campus pilots. Email <a href="mailto:hello@scholarx.app">hello@scholarx.app</a> with your school address to learn more.</p>
+        </details> -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer__inner">
+      <a href="#" class="landing-footer__brand" aria-label="Scholar X home">
+        <img src="scholarx logo white.png" alt="" class="brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <ul class="landing-footer__links">
+        <!-- <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li> -->
+        <li><a href="#faq">FAQ's</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a href="signup.html">Sign up</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+      <p class="landing-footer__copy">&copy; <span id="landing-year"></span> Scholar X. Your AI-powered study companion.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      }
+
+      var y = document.getElementById("landing-year");
+      if (y) y.textContent = new Date().getFullYear();
+
+      var installBtn = document.getElementById("landing-install-app");
+      var deferredInstallPrompt = null;
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      function isIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+      }
+
+      if (installBtn) {
+        if (isStandalone()) {
+          installBtn.textContent = "App installed";
+          installBtn.disabled = true;
+        } else {
+          installBtn.addEventListener("click", function () {
+            if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              deferredInstallPrompt.userChoice.then(function () {
+                deferredInstallPrompt = null;
+              });
+              return;
+            }
+            if (isIOS()) {
+              alert("To install Scholar X: tap Share in Safari, then Add to Home Screen.");
+              return;
+            }
+            alert("Install isn’t available in this browser. Try Chrome or Edge (menu → Install app), or use Get Started to sign up.");
+          });
+        }
+      }
+
+      var toggle = document.getElementById("landing-nav-toggle");
+      var drawer = document.getElementById("landing-nav-drawer");
+      var backdrop = document.getElementById("landing-nav-backdrop");
+      var closeBtn = document.getElementById("landing-nav-close");
+
+      function openDrawer() {
+        if (!drawer || !toggle) return;
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        toggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+      function closeDrawer() {
+        if (!drawer || !toggle) return;
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      if (toggle) toggle.addEventListener("click", function () {
+        if (drawer && drawer.classList.contains("is-open")) closeDrawer(); else openDrawer();
+      });
+      if (backdrop) backdrop.addEventListener("click", closeDrawer);
+      if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+
+      if (drawer) {
+        drawer.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", closeDrawer);
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDrawer();
+      });
+
+      var sectionIds = ["benefits", "features", "pricing", "testimonials", "faq"];
+      var navHeader = document.getElementById("landing-nav-header");
+
+      function navHighlightOffset() {
+        return navHeader ? navHeader.offsetHeight + 8 : 88;
+      }
+
+      function setActiveNavSection(id) {
+        var hash = "#" + id;
+        document.querySelectorAll(".landing-nav__links a[href^='#']").forEach(function (a) {
+          var on = a.getAttribute("href") === hash;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        document.querySelectorAll(".landing-nav__drawer-links a[href^='#']").forEach(function (a) {
+          var on = a.getAttribute("href") === hash;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      function syncNavToScroll() {
+        var y = navHighlightOffset();
+        var activeId = "benefits";
+        for (var i = sectionIds.length - 1; i >= 0; i--) {
+          var el = document.getElementById(sectionIds[i]);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= y) {
+            activeId = sectionIds[i];
+            break;
+          }
+        }
+        setActiveNavSection(activeId);
+      }
+
+      var navScrollScheduled = false;
+      function onScrollOrResizeForNav() {
+        if (navScrollScheduled) return;
+        navScrollScheduled = true;
+        requestAnimationFrame(function () {
+          navScrollScheduled = false;
+          syncNavToScroll();
+        });
+      }
+
+      window.addEventListener("scroll", onScrollOrResizeForNav, { passive: true });
+      window.addEventListener("resize", onScrollOrResizeForNav);
+      window.addEventListener("hashchange", syncNavToScroll);
+      window.addEventListener("load", syncNavToScroll);
+      syncNavToScroll();
+
+      var pricingRoot = document.getElementById("landing-pricing");
+      var pricingBtns = document.querySelectorAll(".landing-pricing-toggle__btn");
+      var pricingAmounts = document.querySelectorAll(".landing-pricing-amount");
+
+      function setPricingCycle(cycle) {
+        if (!pricingRoot) return;
+        pricingRoot.setAttribute("data-cycle", cycle);
+        pricingBtns.forEach(function (btn) {
+          var on = btn.getAttribute("data-cycle") === cycle;
+          btn.classList.toggle("landing-pricing-toggle__btn--active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        pricingAmounts.forEach(function (el) {
+          var val = el.getAttribute("data-" + cycle);
+          if (val != null) el.textContent = val;
+        });
+      }
+
+      pricingBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setPricingCycle(btn.getAttribute("data-cycle"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

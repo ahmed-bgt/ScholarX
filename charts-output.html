@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Charts — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-charts-page" id="chart-root"></main>
+  <script>
+    (function () {
+      var KEY = 'striv-charts-output';
+      var root = document.getElementById('chart-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      if (!data || !Array.isArray(data.labels) || !data.labels.length || typeof Chart === 'undefined') {
+        root.innerHTML =
+          '<p class="study-player-empty">' +
+          (!data || !Array.isArray(data.labels)
+            ? 'No chart data found. Generate from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.'
+            : 'Chart library failed to load. Check your connection and try again.') +
+          '</p>';
+        return;
+      }
+
+      var type = String(data.chartType || 'bar').toLowerCase();
+      if (['bar', 'line', 'pie', 'doughnut'].indexOf(type) === -1) type = 'bar';
+
+      var title = data.title || 'Chart';
+      root.innerHTML =
+        '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+        '<h1 class="study-charts-title">' +
+        esc(title) +
+        '</h1>' +
+        '<p class="study-charts-type">Type: ' +
+        esc(type) +
+        '</p>' +
+        '<div class="study-charts-canvas-wrap"><canvas id="study-chart-canvas" aria-label="Chart"></canvas></div>' +
+        '<div class="study-player-actions" style="margin-top:1.5rem">' +
+        '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+        '</div>';
+
+      var datasetsIn = Array.isArray(data.datasets) ? data.datasets : [];
+      var colors = [
+        'rgba(96, 165, 250, 0.85)',
+        'rgba(167, 139, 250, 0.85)',
+        'rgba(52, 211, 153, 0.85)',
+        'rgba(251, 191, 36, 0.85)',
+        'rgba(248, 113, 113, 0.85)'
+      ];
+      var datasets = [];
+      if (datasetsIn.length) {
+        datasetsIn.forEach(function (ds, i) {
+          if (!ds || !Array.isArray(ds.data)) return;
+          var label = ds.label != null ? String(ds.label) : 'Series ' + (i + 1);
+          var c = colors[i % colors.length];
+          datasets.push({
+            label: label,
+            data: ds.data.map(function (n) {
+              return parseFloat(n) || 0;
+            }),
+            backgroundColor: type === 'pie' || type === 'doughnut' ? data.labels.map(function (_, j) { return colors[j % colors.length]; }) : c,
+            borderColor: type === 'line' ? c : 'rgba(255,255,255,0.15)',
+            borderWidth: type === 'line' ? 2 : 1
+          });
+        });
+      } else {
+        datasets.push({
+          label: 'Values',
+          data: (Array.isArray(data.values) ? data.values : []).map(function (n) {
+            return parseFloat(n) || 0;
+          }),
+          backgroundColor: colors[0]
+        });
+      }
+
+      if (!datasets.length || !datasets[0].data.length) {
+        root.querySelector('.study-charts-canvas-wrap').innerHTML = '<p class="study-player-empty">Invalid chart series.</p>';
+        return;
+      }
+
+      var ctx = document.getElementById('study-chart-canvas').getContext('2d');
+      new Chart(ctx, {
+        type: type,
+        data: {
+          labels: data.labels.map(function (l) {
+            return String(l);
+          }),
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: { labels: { color: '#d4d4d4' } }
+          },
+          scales:
+            type === 'pie' || type === 'doughnut'
+              ? {}
+              : {
+                  x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+                  y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+                }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

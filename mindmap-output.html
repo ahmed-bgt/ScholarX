@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Mind map — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="study-player-page study-player-mind-page" id="mind-root">
+    <p class="study-player-empty">Loading…</p>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'striv-mindmap-output';
+      var root = document.getElementById('mind-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+      if (!data || !data.center || !Array.isArray(data.branches) || !data.branches.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No mind map found. Generate one from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function branchHtml(nodes, depth) {
+        if (!nodes || !nodes.length) return '';
+        var ulCls = 'study-player-mind-list' + (depth === 0 ? ' study-player-mind-list--root' : '');
+        var html = '<ul class="' + ulCls + '">';
+        nodes.forEach(function (node) {
+          var kids = branchHtml(node.children, depth + 1);
+          html +=
+            '<li class="study-player-mind-item"><span class="study-player-mind-label">' +
+            esc(node.label) +
+            '</span>' +
+            kids +
+            '</li>';
+        });
+        html += '</ul>';
+        return html;
+      }
+
+      root.innerHTML =
+        '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+        '<div class="study-player-mind-wrap">' +
+        '<div class="study-player-mind-center" role="heading" aria-level="1">' +
+        esc(data.center) +
+        '</div>' +
+        branchHtml(data.branches, 0) +
+        '</div>' +
+        '<div class="study-player-actions" style="margin-top:1.5rem">' +
+        '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+        '</div>';
+    })();
+  </script>
+</body>
+</html>

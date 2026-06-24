@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Study output — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-text-out-page" id="text-out-root">
+    <p class="study-player-empty">Loading…</p>
+  </main>
+  <script>
+    (function () {
+      var KEY = 'striv-study-text-output';
+      var root = document.getElementById('text-out-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+      if (!data || typeof data.body !== 'string' || !String(data.body).trim()) {
+        root.innerHTML =
+          '<p class="study-player-empty">Nothing to show. Run a tool from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatBody(text) {
+        var t = String(text);
+        var lines = t.split(/\r?\n/);
+        var html = '';
+        var i;
+        for (i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          var tr = line.trim();
+          if (/^##\s+/.test(tr)) {
+            html += '<h2 class="study-text-out-h2">' + esc(tr.replace(/^##\s+/, '')) + '</h2>';
+          } else if (/^###\s+/.test(tr)) {
+            html += '<h3 class="study-text-out-h3">' + esc(tr.replace(/^###\s+/, '')) + '</h3>';
+          } else if (tr) {
+            var p = esc(line);
+            p = p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            html += '<p class="study-text-out-p">' + p + '</p>';
+          } else {
+            html += '<br/>';
+          }
+        }
+        return html || '<p class="study-text-out-p">' + esc(t).replace(/\n/g, '<br/>') + '</p>';
+      }
+
+      var title = data.pageTitle || 'Study output';
+      var sub = data.toolId ? 'Tool: ' + esc(String(data.toolId).replace(/_/g, ' ')) : '';
+
+      root.innerHTML =
+        '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+        '<header class="study-text-out-head">' +
+        '<h1 class="study-text-out-title">' +
+        esc(title) +
+        '</h1>' +
+        (sub ? '<p class="study-text-out-sub">' + sub + '</p>' : '') +
+        '</header>' +
+        '<article class="study-text-out-body">' +
+        formatBody(data.body) +
+        '</article>' +
+        '<div class="study-player-actions" style="margin-top:1.5rem">' +
+        '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+        '</div>';
+    })();
+  </script>
+</body>
+</html>

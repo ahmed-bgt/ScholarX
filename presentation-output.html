@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Presentation — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="study-player-page study-player-pres-page" id="pres-root">
+    <p class="study-player-empty">Loading…</p>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'striv-presentation-output';
+      var root = document.getElementById('pres-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+      if (!data || !Array.isArray(data.slides) || !data.slides.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No slides found. Generate a deck from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      var slides = data.slides;
+      var deckTitle = data.deckTitle || 'Presentation';
+      var ix = 0;
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        var s = slides[ix];
+        var n = slides.length;
+        var bullets = (s.bullets || []).map(function (b) {
+          return '<li>' + esc(String(b)) + '</li>';
+        }).join('');
+        root.innerHTML =
+          '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+          '<p class="study-player-pres-deck">' +
+          esc(deckTitle) +
+          '</p>' +
+          '<p class="study-player-progress">Slide ' +
+          (ix + 1) +
+          ' of ' +
+          n +
+          '</p>' +
+          '<article class="study-player-slide">' +
+          '<h1 class="study-player-slide-title">' +
+          esc(s.title || 'Slide') +
+          '</h1>' +
+          '<ul class="study-player-slide-bullets">' +
+          bullets +
+          '</ul>' +
+          '</article>' +
+          '<div class="study-player-pres-dots" id="pres-dots" role="tablist" aria-label="Slides"></div>' +
+          '<div class="study-player-flash-nav">' +
+          '<button type="button" class="study-player-btn study-player-btn--ghost" id="pres-prev">Previous</button>' +
+          '<button type="button" class="study-player-btn study-player-btn--primary" id="pres-next">' +
+          (ix + 1 >= n ? 'Done' : 'Next') +
+          '</button>' +
+          '</div>';
+
+        var dots = document.getElementById('pres-dots');
+        if (dots) {
+          for (var i = 0; i < n; i++) {
+            (function (j) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'study-player-pres-dot' + (j === ix ? ' is-active' : '');
+              b.setAttribute('aria-label', 'Go to slide ' + (j + 1));
+              b.setAttribute('aria-current', j === ix ? 'true' : 'false');
+              b.addEventListener('click', function () {
+                ix = j;
+                render();
+              });
+              dots.appendChild(b);
+            })(i);
+          }
+        }
+
+        var prev = document.getElementById('pres-prev');
+        if (prev) {
+          prev.disabled = ix === 0;
+          prev.addEventListener('click', function () {
+            if (ix > 0) {
+              ix--;
+              render();
+            }
+          });
+        }
+
+        document.getElementById('pres-next').addEventListener('click', function () {
+          if (ix + 1 >= n) {
+            root.innerHTML =
+              '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+              '<div class="study-player-results">' +
+              '<h1>Deck ready</h1>' +
+              '<p class="study-player-sub">You reviewed ' +
+              n +
+              ' slide' +
+              (n === 1 ? '' : 's') +
+              '.</p>' +
+              '<div class="study-player-actions" style="justify-content:center">' +
+              '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+              '</div></div>';
+            return;
+          }
+          ix++;
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

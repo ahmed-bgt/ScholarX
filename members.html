@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Study hub — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="members-page members-shell-gpt">
+  <aside class="members-sidebar" id="members-sidebar">
+    <div class="members-sidebar-inner">
+      <div class="members-logo">
+        <img src="scholarx logo white.png" alt="" class="members-logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span class="members-logo-text">Scholar X</span>
+      </div>
+      <nav class="members-nav" aria-label="Member areas">
+        <a href="#home" class="members-nav-link is-active" data-section="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#tutor" class="members-nav-link" data-section="tutor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Tutor</span>
+        </a>
+        <a href="#tools" class="members-nav-link" data-section="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+          <span>Tools</span>
+        </a>
+        <a href="#library" class="members-nav-link" data-section="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Library</span>
+        </a>
+        <a href="#progress" class="members-nav-link" data-section="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Progress</span>
+        </a>
+        <a href="#profile" class="members-nav-link" data-section="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </a>
+      </nav>
+      <div class="members-sidebar-footer">
+        <button type="button" class="theme-toggle members-theme-btn" aria-label="Toggle light and dark mode" title="Theme">
+          <span class="theme-icon theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="members-menu-toggle" id="members-menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="members-main">
+    <section class="members-section is-active" id="section-home" aria-labelledby="heading-home">
+      <div class="home-planner">
+        <div class="home-header">
+          <div class="home-header-left">
+            <h1 class="home-greeting" id="home-greeting">Good Evening</h1>
+            <p class="home-task-summary" id="home-task-summary">0/0 study blocks done</p>
+          </div>
+          <div class="home-xp-badge" id="home-xp-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span id="home-xp-value">0</span> XP
+          </div>
+        </div>
+        <div class="home-planner-grid">
+          <div class="home-calendar-card">
+            <div class="home-calendar-top">
+              <span class="home-calendar-month" id="home-calendar-month">February 2026</span>
+              <button type="button" class="home-this-week-btn" id="home-this-week-btn">This Week</button>
+            </div>
+            <div class="home-calendar-days" id="home-calendar-days"></div>
+          </div>
+          <div class="home-time-slots">
+          <div class="home-slot" data-slot="morning">
+            <div class="home-slot-header">
+              <span class="home-slot-icon home-slot-icon--morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M5.64 6.64l1.41 1.41M3 12h2M6.64 18.36l-1.41 1.41M12 21v-2M18.36 17.36l-1.41-1.41M21 12h-2M17.36 5.64l-1.41-1.41"/></svg></span>
+              <span class="home-slot-title">MORNING</span>
+              <span class="home-slot-line"></span>
+            </div>
+            <div class="home-slot-tasks" id="home-slot-morning"></div>
+          </div>
+          <div class="home-slot" data-slot="afternoon">
+            <div class="home-slot-header">
+              <span class="home-slot-icon home-slot-icon--afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+              <span class="home-slot-title">AFTERNOON</span>
+              <span class="home-slot-line"></span>
+            </div>
+            <div class="home-slot-tasks" id="home-slot-afternoon"></div>
+          </div>
+          <div class="home-slot" data-slot="evening">
+            <div class="home-slot-header">
+              <span class="home-slot-icon home-slot-icon--evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="home-slot-title">EVENING</span>
+              <span class="home-slot-line"></span>
+            </div>
+            <div class="home-slot-tasks" id="home-slot-evening"></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <button type="button" class="home-add-fab" id="home-add-fab" aria-label="Add study session">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </section>
+
+    <div class="home-task-modal-overlay" id="home-task-modal-overlay" aria-hidden="true"></div>
+    <div class="home-task-modal" id="home-task-modal" role="dialog" aria-labelledby="home-task-modal-title" aria-describedby="home-task-modal-desc" aria-hidden="true">
+      <div class="home-task-modal-inner">
+        <header class="home-task-modal-header">
+          <div class="home-task-modal-header-text">
+            <h2 id="home-task-modal-title" class="home-task-modal-title">
+              <span class="home-task-modal-title-icon-wrap">
+                <svg class="home-task-modal-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </span>
+              Add study block
+            </h2>
+            <p id="home-task-modal-desc" class="home-task-modal-subtitle">Pick morning, afternoon, or evening — then choose a suggested study block or add your own. Tap + again for new suggestions.</p>
+          </div>
+          <button type="button" class="home-task-modal-close" id="home-task-modal-close" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div class="home-task-modal-body home-task-modal-body--task" id="home-modal-task-view">
+          <div class="home-task-modal-section home-task-modal-section--time">
+            <label class="home-task-modal-label">Time of day</label>
+            <div class="home-task-modal-time-group" role="group" aria-label="Select time of day">
+              <button type="button" class="home-task-modal-time-btn is-active" data-slot="morning">Morning</button>
+              <button type="button" class="home-task-modal-time-btn" data-slot="afternoon">Afternoon</button>
+              <button type="button" class="home-task-modal-time-btn" data-slot="evening">Evening</button>
+            </div>
+          </div>
+          <div class="home-task-modal-section home-task-modal-section--suggested">
+            <label class="home-task-modal-label">Suggested tasks</label>
+            <div class="home-task-modal-suggested" id="home-task-modal-suggested" role="list"></div>
+          </div>
+          <div class="home-task-modal-divider" aria-hidden="true">
+            <span>or</span>
+          </div>
+          <div class="home-task-modal-actions">
+            <button type="button" class="home-task-modal-action home-task-modal-action--custom" id="home-task-custom-btn">
+              <span class="home-task-modal-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </span>
+              <span class="home-task-modal-action-label">Custom task</span>
+            </button>
+          </div>
+        </div>
+        <div class="home-task-modal-body home-task-modal-body--custom" id="home-modal-custom-view" hidden>
+          <div class="home-task-modal-section">
+            <label class="home-task-modal-label">Time of day</label>
+            <div class="home-task-modal-time-group home-task-modal-time-group--custom" role="group">
+              <button type="button" class="home-task-modal-time-btn" data-slot="morning">Morning</button>
+              <button type="button" class="home-task-modal-time-btn" data-slot="afternoon">Afternoon</button>
+              <button type="button" class="home-task-modal-time-btn" data-slot="evening">Evening</button>
+            </div>
+          </div>
+          <div class="home-task-modal-section">
+            <label class="home-task-modal-label" for="home-custom-task-input">Task name</label>
+            <input type="text" class="home-task-modal-input" id="home-custom-task-input" placeholder="e.g. CHEM chapter 8 problems" autocomplete="off" />
+          </div>
+          <div class="home-task-modal-footer">
+            <button type="button" class="home-task-modal-back" id="home-custom-back-btn">Back</button>
+            <button type="button" class="home-task-modal-primary" id="home-custom-add-btn">Add task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="members-section tutor-chatgpt-shell" id="section-tutor" aria-labelledby="heading-tutor" hidden>
+      <h1 id="heading-tutor" class="sr-only">AI Study Tutor</h1>
+      <div class="tutor-layout">
+        <div class="tutor-drawer-backdrop" id="tutor-drawer-backdrop" aria-hidden="true"></div>
+        <aside class="tutor-drawer" id="tutor-drawer" aria-label="Chats">
+          <button type="button" class="tutor-new-chat-primary" id="tutor-new-chat-btn">
+            <svg class="tutor-new-chat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            New chat
+          </button>
+          <nav class="tutor-side-nav" aria-label="Shortcuts">
+            <a href="#tools" class="tutor-side-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Study tools
+            </a>
+            <a href="#library" class="tutor-side-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Library
+            </a>
+          </nav>
+          <p class="tutor-recents-label">Recents</p>
+          <ul class="tutor-chat-list" id="tutor-chat-list"></ul>
+          <div class="tutor-sidebar-footer">
+            <a href="#profile" class="tutor-sidebar-account">
+              <span class="tutor-sidebar-avatar" id="tutor-sidebar-avatar">?</span>
+              <span class="tutor-sidebar-account-text">
+                <span class="tutor-sidebar-name" id="tutor-sidebar-name">You</span>
+                <span class="tutor-sidebar-meta" id="tutor-sidebar-meta">Free · Gemini</span>
+              </span>
+            </a>
+          </div>
+        </aside>
+
+        <div class="tutor-panel">
+          <header class="tutor-header-shell">
+            <button type="button" class="tutor-drawer-toggle" id="tutor-drawer-toggle" aria-label="Open sidebar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="16" y2="18"/></svg>
+            </button>
+            <button type="button" class="tutor-model-chip" aria-haspopup="true" aria-expanded="false" title="Assistant">Scholar X Tutor</button>
+            <div class="tutor-header-shell-right">
+              <div class="tutor-header-more-wrap">
+                <button type="button" class="tutor-header-icon-btn" id="tutor-header-more" aria-label="More options" aria-expanded="false" aria-haspopup="true">⋯</button>
+                <div class="tutor-header-dropdown" id="tutor-header-dropdown" role="menu" hidden>
+                  <button type="button" class="tutor-header-dropdown-item" id="tutor-dropdown-export" role="menuitem">Export chat (JSON)</button>
+                  <a href="#profile" class="tutor-header-dropdown-item" role="menuitem">Profile</a>
+                </div>
+              </div>
+              <button type="button" class="theme-toggle tutor-header-theme" aria-label="Toggle light and dark mode" title="Theme">
+                <span class="theme-icon theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                <span class="theme-icon theme-icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              </button>
+            </div>
+            <button type="button" class="sr-only" id="tutor-export-btn" hidden aria-hidden="true">Export</button>
+          </header>
+
+          <div class="tutor-stage" id="tutor-stage">
+            <div class="tutor-messages" id="tutor-messages" role="log" aria-live="polite"></div>
+          </div>
+
+          <footer class="tutor-composer-dock">
+            <div class="tutor-attachment-preview" id="tutor-attachment-preview" aria-live="polite"></div>
+            <div class="tutor-quick-picks" id="tutor-quick-picks" role="toolbar" aria-label="Quick prompts">
+              <button type="button" class="tutor-quick-btn tutor-mode-btn is-active" data-mode="tutor">Explain a topic</button>
+              <button type="button" class="tutor-quick-btn tutor-mode-btn" data-mode="quiz">Quiz me</button>
+              <button type="button" class="tutor-quick-btn tutor-mode-btn" data-mode="essay">Essay outline</button>
+              <button type="button" class="tutor-quick-btn tutor-mode-btn" data-mode="memorize">Flashcards plan</button>
+              <button type="button" class="tutor-quick-btn tutor-mode-btn" data-mode="explain">Walk through a problem</button>
+            </div>
+            <div class="tutor-input-pill" role="search">
+              <label class="tutor-pill-plus" aria-label="Add photos or PDFs">
+                <input type="file" id="tutor-file-input" class="sr-only" accept="image/*,.pdf,.txt,text/plain,application/pdf" multiple />
+                <span class="tutor-pill-plus-icon" aria-hidden="true">+</span>
+              </label>
+              <button type="button" class="tutor-voice-btn" id="tutor-voice-btn" aria-label="Voice input" aria-pressed="false" title="Speak instead of typing (browser)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+              <textarea id="tutor-input" class="tutor-pill-input" placeholder="Ask anything" rows="1"></textarea>
+              <button type="button" class="tutor-send-orbit" id="tutor-send-btn" aria-label="Send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              </button>
+            </div>
+            <button type="button" class="tutor-stop-generating" id="tutor-stop-btn" hidden>Stop generating</button>
+            <p class="tutor-disclaimer">Shared AI on this site · Attach notes or textbook pages.</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section class="members-section" id="section-tools" aria-labelledby="heading-tools" hidden>
+      <header class="members-section-header">
+        <h1 id="heading-tools" class="members-section-title">Study tools</h1>
+        <p class="members-section-desc">Tap a card to run a tool. Prefer a full chat? <a href="#tutor">Open Tutor</a>.</p>
+      </header>
+      <div class="study-tools-pick-grid">
+        <button type="button" class="study-tools-pick-card" data-tool-modal="summarize">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span>
+          <span class="study-tools-pick-title">Summarize</span>
+          <span class="study-tools-pick-desc">Own page · key ideas &amp; bullets</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="quiz">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="study-tools-pick-title">Quiz generator</span>
+          <span class="study-tools-pick-desc">Own page · choose 1–40 questions · final score</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="flash">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+          <span class="study-tools-pick-title">Flashcards</span>
+          <span class="study-tools-pick-desc">Own page · flip · previous / next</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="presentation">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span class="study-tools-pick-title">Presentation</span>
+          <span class="study-tools-pick-desc">Own page · slide deck from your notes</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="essay">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+          <span class="study-tools-pick-title">Essay checker</span>
+          <span class="study-tools-pick-desc">Pick a genre · feedback on its own page</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="mindmap">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+          <span class="study-tools-pick-title">Mind map</span>
+          <span class="study-tools-pick-desc">Own page · branching map from your topic</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="study_guide">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="study-tools-pick-title">Study guide</span>
+          <span class="study-tools-pick-desc">Own page · objectives, glossary, self-checks</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="paraphrase">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+          <span class="study-tools-pick-title">Paraphrase</span>
+          <span class="study-tools-pick-desc">Own page · same meaning, new wording</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="practice_problems">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span class="study-tools-pick-title">Practice problems</span>
+          <span class="study-tools-pick-desc">Own page · questions + solutions</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="explain_simple">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 1 4.95 11.07L15 15H9l-.05-1.93A7 7 0 0 1 12 2z"/></svg></span>
+          <span class="study-tools-pick-title">Simple explanation</span>
+          <span class="study-tools-pick-desc">Own page · plain language + analogy</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="mnemonics">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <span class="study-tools-pick-title">Mnemonics</span>
+          <span class="study-tools-pick-desc">Own page · memory tricks</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="cheat_sheet">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <span class="study-tools-pick-title">Cheat sheet</span>
+          <span class="study-tools-pick-desc">Own page · compact tables</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="exam_mistakes">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="study-tools-pick-title">Exam mistakes</span>
+          <span class="study-tools-pick-desc">Own page · pitfalls &amp; fixes</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="timeline">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="study-tools-pick-title">Timeline</span>
+          <span class="study-tools-pick-desc">Own page · chronological events</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="charts">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="study-tools-pick-title">Interactive charts</span>
+          <span class="study-tools-pick-desc">Own page · bar, line, or pie</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="translator">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14h6"/><path d="M2 5h12"/><path d="M14 3v18"/><path d="M18 12l3 3 3-3"/><path d="M21 9v6"/></svg></span>
+          <span class="study-tools-pick-title">Translator</span>
+          <span class="study-tools-pick-desc">Own page · pick target language</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="pdf_notes">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h6"/></svg></span>
+          <span class="study-tools-pick-title">PDF to notes</span>
+          <span class="study-tools-pick-desc">Own page · upload a PDF</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="youtube_notes">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg></span>
+          <span class="study-tools-pick-title">YouTube to notes</span>
+          <span class="study-tools-pick-desc">Own page · URL + transcript</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-href="pomodoro.html">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="study-tools-pick-title">Pomodoro</span>
+          <span class="study-tools-pick-desc">Focus timer · own page</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-href="study-with-me.html">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <span class="study-tools-pick-title">Study with me</span>
+          <span class="study-tools-pick-desc">Ambient room + timer</span>
+        </button>
+        <button type="button" class="study-tools-pick-card" data-tool-modal="exam_prep">
+          <span class="study-tools-pick-icon study-tools-pick-icon--svg" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg></span>
+          <span class="study-tools-pick-title">Exam prep plan</span>
+          <span class="study-tools-pick-desc">Own page · focus + 7-day checklist</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="members-section" id="section-progress" aria-labelledby="heading-progress" hidden>
+      <header class="members-section-header">
+        <h1 id="heading-progress" class="members-section-title">Progress</h1>
+        <p class="members-section-desc">Your stats and journey.</p>
+      </header>
+      <div class="progress-summary-cards">
+        <div class="progress-card">
+          <span class="progress-card-icon progress-card-icon--xp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <div class="progress-card-text">
+            <span class="progress-card-value" id="progress-total-xp">0</span>
+            <span class="progress-card-label">Total XP</span>
+          </div>
+        </div>
+        <div class="progress-card">
+          <span class="progress-card-icon progress-card-icon--tasks" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <div class="progress-card-text">
+            <span class="progress-card-value" id="progress-tasks-done">0</span>
+            <span class="progress-card-label">Study blocks done (this week)</span>
+          </div>
+        </div>
+        <div class="progress-card">
+          <span class="progress-card-icon progress-card-icon--tasks" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <div class="progress-card-text">
+            <span class="progress-card-value" id="progress-ai-replies">0</span>
+            <span class="progress-card-label">AI replies (all time)</span>
+          </div>
+        </div>
+        <div class="progress-card">
+          <span class="progress-card-icon progress-card-icon--xp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          <div class="progress-card-text">
+            <span class="progress-card-value" id="progress-saved-chats">0</span>
+            <span class="progress-card-label">Saved tutor chats</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-week-chart">
+        <h2 class="progress-chart-title">This week</h2>
+        <p class="progress-chart-desc">Study blocks checked off per day</p>
+        <div class="progress-bars" id="progress-week-bars"></div>
+      </div>
+      <div class="progress-grade-tracker">
+        <h2 class="progress-chart-title">Grade tracker</h2>
+        <p class="progress-chart-desc">Add subjects, log each mark, and see how you are trending over time.</p>
+        <div id="grade-tracker-root" class="grade-tracker-root"></div>
+      </div>
+    </section>
+
+    <section class="members-section" id="section-library" aria-labelledby="heading-library" hidden>
+      <header class="members-section-header">
+        <h1 id="heading-library" class="members-section-title">Study library</h1>
+        <p class="members-section-desc">Curriculum guides and outlines saved by admins for everyone.</p>
+      </header>
+      <div class="programs-admin-card" id="programs-admin-card" hidden>
+        <h2 class="programs-admin-title">Add guide (Admin)</h2>
+        <div class="programs-admin-grid">
+          <input type="text" id="program-name" class="workout-input" placeholder="Guide title (e.g. AP Bio Unit 4)" />
+          <input type="text" id="program-rules" class="workout-input" placeholder="One-line summary" />
+          <textarea id="program-details" class="profile-textarea" rows="4" placeholder="Full outline: topics, pacing, textbook sections, tutoring tips…"></textarea>
+        </div>
+        <button type="button" id="program-save-btn" class="workout-detail-add-btn">Publish guide</button>
+        <p id="program-save-msg" class="workout-error"></p>
+      </div>
+      <ul class="programs-list" id="programs-list"></ul>
+      <p class="workout-splits-empty" id="programs-empty">No guides published yet.</p>
+    </section>
+
+    <section class="members-section" id="section-profile" aria-labelledby="heading-profile" hidden>
+      <header class="members-section-header members-section-header--profile">
+        <h1 id="heading-profile" class="members-section-title">Profile</h1>
+        <p class="members-section-desc">Manage your account and progress.</p>
+      </header>
+
+      <p id="profile-complete-prompt" class="profile-complete-prompt" hidden>Complete your profile below so your data stays synced across devices.</p>
+
+      <div class="profile-hero">
+        <div class="profile-hero-avatar-wrap">
+          <img id="profile-avatar-img" class="profile-avatar" src="" alt="" hidden />
+          <span id="profile-avatar-initials" class="profile-avatar-initials" aria-hidden="true">?</span>
+          <label class="profile-avatar-camera" for="profile-photo-file" aria-label="Change photo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </label>
+          <input type="file" id="profile-photo-file" class="profile-photo-file" accept="image/*" aria-hidden="true" />
+        </div>
+        <h2 class="profile-hero-name" id="profile-hero-name">—</h2>
+        <p class="profile-hero-email" id="profile-hero-email">—</p>
+      </div>
+
+      <div class="profile-rank-card">
+        <div class="profile-rank-header">
+          <span class="profile-rank-icon profile-rank-icon--crown" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </span>
+          <span class="profile-rank-label">Current rank</span>
+        </div>
+        <div class="profile-rank-row">
+          <span class="profile-rank-name" id="profile-rank-name">Beginner</span>
+          <span class="profile-rank-level" id="profile-rank-level">Level 1</span>
+        </div>
+        <div class="profile-rank-progress-wrap">
+          <div class="profile-rank-xp-row">
+            <span class="profile-rank-xp-current"><span class="profile-rank-xp-icon">#</span> <span id="profile-xp-value">0</span> XP</span>
+            <span class="profile-rank-xp-next" id="profile-xp-to-next">500 XP to Apprentice</span>
+          </div>
+          <div class="profile-rank-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="profile-rank-bar">
+            <div class="profile-rank-bar-fill" id="profile-rank-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="profile-ladder-card" id="profile-ladder-card" aria-describedby="profile-ladder-desc">
+        <span class="profile-ladder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <div class="profile-ladder-text">
+          <span class="profile-ladder-title">Rank ladder</span>
+          <span class="profile-ladder-desc" id="profile-ladder-desc">View all levels and rewards</span>
+        </div>
+        <span class="profile-ladder-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <h2 class="profile-section-heading">Account details</h2>
+      <div class="profile-details-grid">
+        <div class="profile-detail-row">
+          <span class="profile-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div class="profile-detail-field">
+            <span class="profile-detail-label">Display name</span>
+            <input type="text" id="profile-display-name" class="profile-detail-input" placeholder="Your name" maxlength="64" required />
+          </div>
+        </div>
+        <div class="profile-detail-row">
+          <span class="profile-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <div class="profile-detail-field">
+            <span class="profile-detail-label">Email</span>
+            <input type="email" id="profile-email" class="profile-detail-input" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="profile-detail-row">
+          <span class="profile-detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div class="profile-detail-field">
+            <span class="profile-detail-label">Account status</span>
+            <span class="profile-detail-value profile-detail-value--active" id="profile-account-status">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-setting-block profile-setting-block--photo">
+        <label for="profile-photo-url" class="profile-label">Profile photo URL</label>
+        <input type="url" id="profile-photo-url" class="profile-input" placeholder="https://..." />
+      </div>
+      <div class="profile-setting-block">
+        <label for="profile-bio" class="profile-label">Bio</label>
+        <textarea id="profile-bio" class="profile-textarea" placeholder="A short bio or goal..." rows="2" maxlength="500"></textarea>
+      </div>
+      <button type="button" id="profile-save-btn" class="profile-save-btn">Save profile</button>
+      <p id="profile-save-msg" class="profile-save-msg" aria-live="polite"></p>
+
+      <button type="button" id="profile-logout-btn" class="profile-logout-btn" aria-label="Log out">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log out
+      </button>
+    </section>
+  </main>
+
+  <div class="rank-ladder-overlay" id="rank-ladder-overlay" aria-hidden="true"></div>
+  <div class="rank-ladder-modal" id="rank-ladder-modal" role="dialog" aria-labelledby="rank-ladder-modal-title" aria-hidden="true">
+    <div class="rank-ladder-modal-inner">
+      <header class="rank-ladder-modal-header">
+        <span class="rank-ladder-modal-title-wrap">
+          <span class="rank-ladder-modal-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <h2 id="rank-ladder-modal-title" class="rank-ladder-modal-title">Rank Ladder</h2>
+        </span>
+        <button type="button" class="rank-ladder-modal-close" id="rank-ladder-modal-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="rank-ladder-list" id="rank-ladder-list"></div>
+    </div>
+  </div>
+
+  <div class="study-tool-modal-overlay" id="study-tool-modal-overlay" aria-hidden="true"></div>
+  <div class="study-tool-modal" id="study-tool-modal" role="dialog" aria-modal="true" aria-labelledby="study-tool-modal-title" aria-hidden="true" hidden>
+    <div class="study-tool-modal-inner">
+      <header class="study-tool-modal-head">
+        <h2 id="study-tool-modal-title" class="study-tool-modal-title">Tool</h2>
+        <button type="button" class="study-tool-modal-close" id="study-tool-modal-close" aria-label="Close">&times;</button>
+      </header>
+      <p id="study-tool-modal-desc" class="study-tool-modal-sub"></p>
+      <div id="study-tool-modal-extras" class="study-tool-modal-extras">
+        <div id="study-tool-extra-quiz" class="study-tool-modal-extra" hidden>
+          <label class="study-tool-modal-label" for="study-tool-quiz-count">Number of questions</label>
+          <div class="study-tool-modal-extra-row">
+            <input type="number" id="study-tool-quiz-count" class="study-tool-modal-num" min="1" max="40" value="10" />
+            <span class="study-tool-modal-hint">1–40</span>
+          </div>
+        </div>
+        <div id="study-tool-extra-essay" class="study-tool-modal-extra" hidden>
+          <label class="study-tool-modal-label" for="study-tool-essay-genre">Writing genre</label>
+          <select id="study-tool-essay-genre" class="study-tool-modal-select">
+            <option value="argumentative">Argumentative / persuasive</option>
+            <option value="narrative">Narrative</option>
+            <option value="expository">Expository / informative</option>
+            <option value="literary">Literary analysis</option>
+            <option value="compare">Compare and contrast</option>
+            <option value="research">Research / academic</option>
+            <option value="creative">Creative writing</option>
+            <option value="reflective">Reflective / personal</option>
+          </select>
+        </div>
+        <div id="study-tool-extra-translator" class="study-tool-modal-extra" hidden>
+          <label class="study-tool-modal-label" for="study-tool-translate-lang">Translate to</label>
+          <select id="study-tool-translate-lang" class="study-tool-modal-select">
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="zh">Chinese (Simplified)</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+            <option value="ru">Russian</option>
+            <option value="nl">Dutch</option>
+            <option value="tr">Turkish</option>
+            <option value="pl">Polish</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div id="study-tool-extra-pdf" class="study-tool-modal-extra" hidden>
+          <label class="study-tool-modal-label" for="study-tool-pdf-file">PDF file</label>
+          <input type="file" id="study-tool-pdf-file" class="study-tool-modal-file" accept=".pdf,application/pdf" />
+        </div>
+      </div>
+      <textarea id="study-tool-modal-input" class="study-tools-textarea" rows="10" placeholder="Paste your text…"></textarea>
+      <div class="study-tool-modal-actions">
+        <button type="button" class="study-tools-submit" id="study-tool-modal-run">Run</button>
+        <button type="button" class="study-tool-modal-tutor" id="study-tool-modal-tutor" hidden>Open in Tutor</button>
+      </div>
+      <div id="study-tool-modal-out" class="study-tools-output study-tool-modal-out" hidden></div>
+    </div>
+  </div>
+
+  <div class="members-overlay" id="members-overlay" aria-hidden="true"></div>
+
+  <nav class="members-bottom-nav" id="members-bottom-nav" aria-label="Main navigation">
+    <a href="#home" class="members-bottom-link is-active" data-section="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#tutor" class="members-bottom-link" data-section="tutor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Tutor</span>
+    </a>
+    <a href="#tools" class="members-bottom-link" data-section="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Tools</span>
+    </a>
+    <a href="#library" class="members-bottom-link" data-section="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Library</span>
+    </a>
+    <a href="#progress" class="members-bottom-link" data-section="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Stats</span>
+    </a>
+    <a href="#profile" class="members-bottom-link" data-section="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script type="module" src="striv-sync.js"></script>
+  <script>
+    (function() {
+      var TASKS_KEY = 'striv-home-tasks';
+      var XP_KEY = 'striv-home-xp';
+      var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      function getMonday(d) {
+        d = new Date(d);
+        var day = d.getDay();
+        var diff = d.getDate() - day + (day === 0 ? -6 : 1);
+        return new Date(d.setDate(diff));
+      }
+      function formatDate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function countDone(day) {
+        if (!day || typeof day !== 'object') return 0;
+        var n = 0;
+        ['morning', 'afternoon', 'evening'].forEach(function(slot) {
+          var arr = day[slot];
+          if (Array.isArray(arr)) arr.forEach(function(t) { if (t && t.done) n++; });
+        });
+        return n;
+      }
+      window.updateProgress = function() {
+        var xp = parseInt(localStorage.getItem(XP_KEY) || '0', 10);
+        var xpEl = document.getElementById('progress-total-xp');
+        if (xpEl) xpEl.textContent = xp.toLocaleString();
+        var tasks = {};
+        try {
+          var raw = localStorage.getItem(TASKS_KEY);
+          if (raw) tasks = JSON.parse(raw);
+        } catch (_) {}
+        var monday = getMonday(new Date());
+        var weekCounts = [];
+        var totalDone = 0;
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(monday);
+          d.setDate(d.getDate() + i);
+          var key = formatDate(d);
+          var dayData = tasks[key];
+          var n = 0;
+          if (Array.isArray(dayData)) {
+            dayData.forEach(function(t) { if (t && t.done) n++; });
+          } else if (dayData && typeof dayData === 'object') {
+            n = countDone(dayData);
+          }
+          weekCounts.push(n);
+          totalDone += n;
+        }
+        var tasksEl = document.getElementById('progress-tasks-done');
+        if (tasksEl) tasksEl.textContent = totalDone;
+        var aiRepliesEl = document.getElementById('progress-ai-replies');
+        var savedChatsEl = document.getElementById('progress-saved-chats');
+        try {
+          var stats = {};
+          try { stats = JSON.parse(localStorage.getItem('striv-study-stats') || '{}'); } catch (_) {}
+          if (aiRepliesEl) aiRepliesEl.textContent = String(parseInt(stats.messages, 10) || 0);
+          var chatsStore = {};
+          try { chatsStore = JSON.parse(localStorage.getItem('striv-study-chats-v1') || '{}'); } catch (_) {}
+          var nc = Array.isArray(chatsStore.chats) ? chatsStore.chats.length : 0;
+          if (savedChatsEl) savedChatsEl.textContent = String(nc);
+        } catch (_) {
+          if (aiRepliesEl) aiRepliesEl.textContent = '0';
+          if (savedChatsEl) savedChatsEl.textContent = '0';
+        }
+        var barsEl = document.getElementById('progress-week-bars');
+        if (barsEl) {
+          var max = Math.max.apply(null, weekCounts) || 1;
+          barsEl.innerHTML = weekCounts.map(function(c, i) {
+            var pct = max ? Math.round(100 * c / max) : 0;
+            return '<div class="progress-bar-wrap"><span class="progress-bar-label">' + DAYS[i] + '</span><div class="progress-bar-track"><div class="progress-bar-fill" style="height:' + pct + '%"></div></div><span class="progress-bar-value">' + c + '</span></div>';
+          }).join('');
+        }
+      };
+      window.addEventListener('striv-xp-updated', function() { if (document.getElementById('section-progress') && !document.getElementById('section-progress').hidden) window.updateProgress(); });
+      window.addEventListener('striv-sync-loaded', function() { window.updateProgress(); });
+      window.addEventListener('striv-study-stats-updated', function() {
+        if (document.getElementById('section-progress') && !document.getElementById('section-progress').hidden) window.updateProgress();
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      if (typeof window.SCHOLARX_GEMINI_PROXY_BASE === 'string' && window.SCHOLARX_GEMINI_PROXY_BASE.length) return;
+      if (typeof window.STRIV_GEMINI_PROXY_BASE === 'string' && window.STRIV_GEMINI_PROXY_BASE.length) return;
+      if (window.location.protocol === 'file:') return;
+      var host = (window.location.hostname || '').toLowerCase();
+      var port = String(window.location.port || '');
+      var isLanIp =
+        /^192\.168\./.test(host) ||
+        /^10\./.test(host) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+      var isLocalhost = host === 'localhost' || host === '127.0.0.1';
+      var isNetlifyDev = isLocalhost && port === '8888';
+      if (isLanIp && !isNetlifyDev) return;
+      if (isLocalhost && !isNetlifyDev) return;
+      window.SCHOLARX_GEMINI_PROXY_BASE = window.location.origin + '/.netlify/functions/gemini';
+    })();
+  </script>
+  <script src="study-ai.js"></script>
+  <script src="members-home.js"></script>
+  <script src="study-chat.js"></script>
+  <script src="study-tools.js"></script>
+  <script src="grade-tracker.js"></script>
+  <script src="programs.js"></script>
+  <script>
+    (function() {
+      var PROFILE_KEY = 'striv-profile';
+      var XP_KEY = 'striv-home-xp';
+      var RANKS = [
+        { name: 'Initiator', min: 600 },
+        { name: 'Apprentice', min: 1500 },
+        { name: 'Riser', min: 2300 },
+        { name: 'Scholar', min: 3500 },
+        { name: 'Achiever', min: 5300 },
+        { name: 'Advancer', min: 8000 },
+        { name: 'TrailBlazer', min: 12000 },
+        { name: 'Titan', min: 15000 },
+        { name: 'Mythic', min: 26000 },
+        { name: 'Legendary', min: 52000 }
+      ];
+      function getRankInfo(xp) {
+        xp = parseInt(xp, 10) || 0;
+        var idx = -1;
+        for (var i = RANKS.length - 1; i >= 0; i--) {
+          if (xp >= RANKS[i].min) { idx = i; break; }
+        }
+        var current = idx >= 0 ? RANKS[idx] : null;
+        var next = idx < 0 ? RANKS[0] : RANKS[idx + 1];
+        var xpToNext = next ? (next.min - xp) : 0;
+        if (xpToNext < 0) xpToNext = 0;
+        var prevMin = idx < 0 ? 0 : current.min;
+        var nextMin = next ? next.min : prevMin + 1;
+        var xpForNext = nextMin - prevMin;
+        var pct = next ? Math.min(100, Math.round(100 * (xp - prevMin) / xpForNext)) : 100;
+        return {
+          name: current ? current.name : 'Starter',
+          level: idx + 1,
+          xp: xp,
+          xpToNext: xpToNext,
+          nextName: next ? next.name : null,
+          pct: pct,
+          currentIndex: idx
+        };
+      }
+      function updateRankUI() {
+        var xp = parseInt(localStorage.getItem(XP_KEY) || '0', 10);
+        var info = getRankInfo(xp);
+        var nameEl = document.getElementById('profile-rank-name');
+        var levelEl = document.getElementById('profile-rank-level');
+        var xpEl = document.getElementById('profile-xp-value');
+        var toNextEl = document.getElementById('profile-xp-to-next');
+        var bar = document.getElementById('profile-rank-bar');
+        var fill = document.getElementById('profile-rank-bar-fill');
+        if (nameEl) nameEl.textContent = info.name;
+        if (levelEl) levelEl.textContent = 'Level ' + info.level;
+        if (xpEl) xpEl.textContent = xp.toLocaleString();
+        if (toNextEl) toNextEl.textContent = info.nextName ? (info.xpToNext.toLocaleString() + ' XP to ' + info.nextName) : 'Max rank';
+        if (typeof window.updateRankLadderModal === 'function') window.updateRankLadderModal();
+        if (bar) { bar.setAttribute('aria-valuenow', info.pct); bar.setAttribute('aria-valuetext', info.pct + '%'); }
+        if (fill) fill.style.width = info.pct + '%';
+      }
+      function loadProfile() {
+        var user = window.strivSync && window.strivSync.getCurrentUser ? window.strivSync.getCurrentUser() : null;
+        var p = {};
+        try {
+          var raw = localStorage.getItem(PROFILE_KEY);
+          p = raw ? JSON.parse(raw) : {};
+        } catch (_) {}
+        if (user) {
+          if (user.displayName) p.displayName = p.displayName || user.displayName;
+          if (user.email) p.email = p.email || user.email;
+          if (user.photoURL) p.photoURL = p.photoURL || user.photoURL;
+        }
+        var displayName = document.getElementById('profile-display-name');
+        var email = document.getElementById('profile-email');
+        var photoUrl = document.getElementById('profile-photo-url');
+        var bio = document.getElementById('profile-bio');
+        if (displayName) displayName.value = p.displayName || '';
+        if (email) email.value = p.email || '';
+        if (photoUrl) photoUrl.value = p.photoURL || '';
+        if (bio) bio.value = p.bio || '';
+        var heroName = document.getElementById('profile-hero-name');
+        var heroEmail = document.getElementById('profile-hero-email');
+        if (heroName) heroName.textContent = (p.displayName && p.displayName.trim()) || (user && user.displayName) || '—';
+        if (heroEmail) heroEmail.textContent = (p.email && p.email.trim()) || (user && user.email) || '—';
+        var statusEl = document.getElementById('profile-account-status');
+        if (statusEl) { statusEl.textContent = user ? 'Active' : 'Not signed in'; statusEl.className = 'profile-detail-value profile-detail-value--' + (user ? 'active' : 'inactive'); }
+        updateProfileAvatar();
+        updateRankUI();
+        var prompt = document.getElementById('profile-complete-prompt');
+        if (prompt) prompt.hidden = !!(p.displayName && p.displayName.trim());
+      }
+      function saveProfile() {
+        var displayName = (document.getElementById('profile-display-name') && document.getElementById('profile-display-name').value) || '';
+        var email = (document.getElementById('profile-email') && document.getElementById('profile-email').value) || '';
+        var photoURL = (document.getElementById('profile-photo-url') && document.getElementById('profile-photo-url').value) || '';
+        var bio = (document.getElementById('profile-bio') && document.getElementById('profile-bio').value) || '';
+        displayName = displayName.trim();
+        email = email.trim();
+        if (!displayName) {
+          var msg = document.getElementById('profile-save-msg');
+          if (msg) { msg.textContent = 'Display name is required.'; msg.className = 'profile-save-msg profile-save-msg--error'; return; }
+        }
+        var profile = {
+          displayName: displayName,
+          email: email,
+          photoURL: photoURL.trim(),
+          bio: bio.trim()
+        };
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+          if (window.strivSync && window.strivSync.saveProfile) window.strivSync.saveProfile(profile);
+          updateProfileAvatar();
+          var heroName = document.getElementById('profile-hero-name');
+          var heroEmail = document.getElementById('profile-hero-email');
+          if (heroName) heroName.textContent = displayName || '—';
+          if (heroEmail) heroEmail.textContent = email || '—';
+          var prompt = document.getElementById('profile-complete-prompt');
+          if (prompt) prompt.hidden = !!displayName;
+          var msg = document.getElementById('profile-save-msg');
+          if (msg) { msg.textContent = 'Profile saved.'; msg.className = 'profile-save-msg profile-save-msg--ok'; setTimeout(function() { msg.textContent = ''; msg.className = 'profile-save-msg'; }, 2000); }
+        } catch (_) {}
+      }
+      function updateProfileAvatar() {
+        var img = document.getElementById('profile-avatar-img');
+        var initials = document.getElementById('profile-avatar-initials');
+        var urlInput = document.getElementById('profile-photo-url');
+        var nameInput = document.getElementById('profile-display-name');
+        var url = (urlInput && urlInput.value && urlInput.value.trim()) || '';
+        var name = (nameInput && nameInput.value && nameInput.value.trim()) || '';
+        if (img) {
+          if (url) { img.src = url; img.hidden = false; } else { img.src = ''; img.hidden = true; }
+        }
+        if (initials) {
+          initials.hidden = !!url;
+          initials.textContent = name ? name.charAt(0).toUpperCase() : '?';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        loadProfile();
+        var saveBtn = document.getElementById('profile-save-btn');
+        if (saveBtn) saveBtn.addEventListener('click', saveProfile);
+        var photoUrl = document.getElementById('profile-photo-url');
+        var nameInput = document.getElementById('profile-display-name');
+        if (photoUrl) photoUrl.addEventListener('input', updateProfileAvatar);
+        if (nameInput) nameInput.addEventListener('input', updateProfileAvatar);
+        window.addEventListener('striv-xp-updated', function() { updateRankUI(); });
+        window.addEventListener('striv-sync-loaded', function() { loadProfile(); });
+        window.addEventListener('striv-auth-change', function() { loadProfile(); });
+        var logoutBtn = document.getElementById('profile-logout-btn');
+        if (logoutBtn) logoutBtn.addEventListener('click', function() {
+          if (window.strivSync && window.strivSync.logout) window.strivSync.logout().then(function() { window.location.href = 'Index.html'; });
+        });
+        var ladderCard = document.getElementById('profile-ladder-card');
+        if (ladderCard) ladderCard.addEventListener('click', function(e) { e.preventDefault(); openRankLadderModal(); });
+        var ladderOverlay = document.getElementById('rank-ladder-overlay');
+        var ladderModal = document.getElementById('rank-ladder-modal');
+        var ladderClose = document.getElementById('rank-ladder-modal-close');
+        if (ladderOverlay) ladderOverlay.addEventListener('click', closeRankLadderModal);
+        if (ladderClose) ladderClose.addEventListener('click', closeRankLadderModal);
+      });
+      function openRankLadderModal() {
+        var overlay = document.getElementById('rank-ladder-overlay');
+        var modal = document.getElementById('rank-ladder-modal');
+        if (overlay && modal) {
+          updateRankLadderModal();
+          overlay.classList.add('is-visible');
+          overlay.setAttribute('aria-hidden', 'false');
+          modal.classList.add('is-visible');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+      }
+      function closeRankLadderModal() {
+        var overlay = document.getElementById('rank-ladder-overlay');
+        var modal = document.getElementById('rank-ladder-modal');
+        if (overlay && modal) {
+          overlay.classList.remove('is-visible');
+          overlay.setAttribute('aria-hidden', 'true');
+          modal.classList.remove('is-visible');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      }
+      function updateRankLadderModal() {
+        var xp = parseInt(localStorage.getItem(XP_KEY) || '0', 10);
+        var info = getRankInfo(xp);
+        var list = document.getElementById('rank-ladder-list');
+        if (!list) return;
+        var html = '';
+        for (var i = RANKS.length - 1; i >= 0; i--) {
+          var r = RANKS[i];
+          var rankNum = i + 1;
+          var isCurrent = info.currentIndex === i;
+          var isCompleted = i < info.currentIndex;
+          var cls = 'rank-ladder-item';
+          if (isCurrent) cls += ' is-current';
+          if (isCompleted) cls += ' is-completed';
+          html += '<div class="' + cls + '">' +
+            '<span class="rank-ladder-item-num">' + rankNum + '</span>' +
+            '<div class="rank-ladder-item-info">' +
+            '<span class="rank-ladder-item-name">' + r.name + (isCurrent ? ' <span class="rank-ladder-badge">Current</span>' : '') + '</span>' +
+            '<span class="rank-ladder-item-xp">' + r.min.toLocaleString() + ' XP required</span>' +
+            '</div>' +
+            (isCompleted ? '<span class="rank-ladder-item-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>' : '') +
+            '</div>';
+        }
+        list.innerHTML = html;
+      }
+      window.updateRankLadderModal = updateRankLadderModal;
+      window.addEventListener('hashchange', function() {
+        if ((location.hash || '').slice(1) === 'profile') loadProfile();
+      });
+    })();
+  </script>
+  <script>
+    (function() {
+      var sidebar = document.getElementById('members-sidebar');
+      var overlay = document.getElementById('members-overlay');
+      var toggle = document.getElementById('members-menu-toggle');
+      var links = document.querySelectorAll('.members-nav-link');
+      var bottomLinks = document.querySelectorAll('.members-bottom-link');
+      var sections = document.querySelectorAll('.members-section');
+
+      function closeMainSidebar() {
+        if (sidebar) sidebar.classList.remove('is-open');
+        if (overlay) overlay.classList.remove('is-visible');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function showSection(id) {
+        sections.forEach(function(s) {
+          var match = s.id === 'section-' + id;
+          s.classList.toggle('is-active', match);
+          s.hidden = !match;
+        });
+        links.forEach(function(l) {
+          l.classList.toggle('is-active', l.getAttribute('data-section') === id);
+        });
+        bottomLinks.forEach(function(l) {
+          l.classList.toggle('is-active', l.getAttribute('data-section') === id);
+        });
+        if (id === 'progress' && typeof window.updateProgress === 'function') window.updateProgress();
+      }
+
+      function syncFromHash() {
+        var raw = (location.hash || '#home').replace(/^#\/?/, '').trim() || 'home';
+        var alias = { workout: 'tutor', calpal: 'tools', coach: 'tutor', programs: 'library' };
+        if (alias[raw]) raw = alias[raw];
+        showSection(raw);
+      }
+
+      function handleNavClick(link) {
+        var id = link.getAttribute('data-section');
+        if (id) {
+          showSection(id);
+          closeMainSidebar();
+        }
+      }
+      links.forEach(function(link) {
+        link.addEventListener('click', function() { handleNavClick(link); });
+      });
+      bottomLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          handleNavClick(link);
+          location.hash = '#' + link.getAttribute('data-section');
+        });
+      });
+
+      if (toggle && sidebar && overlay) {
+        toggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var open = !sidebar.classList.contains('is-open');
+          sidebar.classList.toggle('is-open', open);
+          overlay.classList.toggle('is-visible', open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      if (overlay) {
+        overlay.addEventListener('click', function() {
+          closeMainSidebar();
+        });
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      window.strivMembersNavigate = showSection;
+      syncFromHash();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('sw.js').catch(function() {});
+      });
+    }
+  </script>
+</body>
+</html>

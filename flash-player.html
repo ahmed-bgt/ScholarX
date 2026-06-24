@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Flashcards — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close deck</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="study-player-page study-player-flash-wrap" id="flash-root">
+    <p class="study-player-empty">Loading…</p>
+  </main>
+
+  <script>
+    (function () {
+      var SESSION_KEY = 'striv-flash-player';
+      var root = document.getElementById('flash-root');
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+      if (!data || !Array.isArray(data.cards) || !data.cards.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No flashcards found. Build a deck from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      var cards = data.cards;
+      var ix = 0;
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCard() {
+        var c = cards[ix];
+        var front = c.front != null ? c.front : c.q != null ? c.q : '';
+        var back = c.back != null ? c.back : c.a != null ? c.a : '';
+        var n = cards.length;
+        var html =
+          '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+          '<p class="study-player-flash-meta">Card ' +
+          (ix + 1) +
+          ' of ' +
+          n +
+          '</p>' +
+          '<div class="study-player-flip-scene">' +
+          '<div class="study-player-flip-card" id="flash-card" tabindex="0" role="button" aria-pressed="false" aria-label="Tap to flip">' +
+          '<div class="study-player-flip-inner">' +
+          '<div class="study-player-flip-face study-player-flip-face--front">' +
+          '<span class="study-player-flip-label">Question</span>' +
+          '<span class="study-player-flip-text">' +
+          esc(String(front)) +
+          '</span></div>' +
+          '<div class="study-player-flip-face study-player-flip-face--back">' +
+          '<span class="study-player-flip-label">Answer</span>' +
+          '<span class="study-player-flip-text">' +
+          esc(String(back)) +
+          '</span></div>' +
+          '</div></div></div>' +
+          '<p class="study-player-flash-hint">Tap the card to flip</p>' +
+          '<div class="study-player-flash-nav">' +
+          '<button type="button" class="study-player-btn study-player-btn--ghost" id="flash-prev">Previous</button>' +
+          '<button type="button" class="study-player-btn study-player-btn--primary" id="flash-next">' +
+          (ix + 1 >= n ? 'Finish' : 'Next') +
+          '</button>' +
+          '</div>';
+
+        root.innerHTML = html;
+
+        var cardEl = document.getElementById('flash-card');
+        function flip() {
+          var on = cardEl.classList.toggle('is-flipped');
+          cardEl.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        cardEl.addEventListener('click', flip);
+        cardEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flip();
+          }
+        });
+
+        var prev = document.getElementById('flash-prev');
+        prev.disabled = ix === 0;
+        prev.addEventListener('click', function () {
+          if (ix > 0) {
+            ix--;
+            renderCard();
+          }
+        });
+
+        document.getElementById('flash-next').addEventListener('click', function () {
+          if (ix + 1 >= n) {
+            root.innerHTML =
+              '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+              '<div class="study-player-results">' +
+              '<h1>Deck complete</h1>' +
+              '<p class="study-player-sub">You reviewed ' +
+              n +
+              ' card' +
+              (n === 1 ? '' : 's') +
+              '.</p>' +
+              '<div class="study-player-actions" style="justify-content:center">' +
+              '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+              '</div></div>';
+            return;
+          }
+          ix++;
+          renderCard();
+        });
+      }
+
+      renderCard();
+    })();
+  </script>
+</body>
+</html>

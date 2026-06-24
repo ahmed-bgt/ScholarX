@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Cheat sheet — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-cheat-page" id="cheat-root"></main>
+  <script>
+    (function () {
+      var KEY = 'striv-cheat-sheet-output';
+      var root = document.getElementById('cheat-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      if (!data || !Array.isArray(data.sections) || !data.sections.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No cheat sheet found. Generate one from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      var title = data.title || 'Cheat sheet';
+      var html =
+        '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+        '<h1 class="study-cheat-title">' +
+        esc(title) +
+        '</h1>';
+
+      data.sections.forEach(function (sec) {
+        var h = sec.heading != null ? String(sec.heading) : sec.title != null ? String(sec.title) : 'Section';
+        html += '<section class="study-cheat-section"><h2 class="study-cheat-h2">' + esc(h) + '</h2>';
+        html += '<div class="study-cheat-table-wrap"><table class="study-cheat-table"><thead><tr><th>Term / idea</th><th>Reminder / formula</th></tr></thead><tbody>';
+        var rows = Array.isArray(sec.rows) ? sec.rows : [];
+        if (!rows.length) {
+          html += '<tr><td colspan="2">(no rows)</td></tr>';
+        } else {
+          rows.forEach(function (r) {
+            if (!r || typeof r !== 'object') return;
+            var term = r.term != null ? String(r.term) : r.key != null ? String(r.key) : '';
+            var val = r.value != null ? String(r.value) : r.hint != null ? String(r.hint) : '';
+            html += '<tr><td>' + esc(term) + '</td><td>' + esc(val) + '</td></tr>';
+          });
+        }
+        html += '</tbody></table></div></section>';
+      });
+
+      html +=
+        '<div class="study-player-actions" style="margin-top:1.5rem">' +
+        '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+        '</div>';
+      root.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Pomodoro — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-pomo-page">
+    <a href="members.html#tools" class="study-player-back">← Study tools</a>
+    <h1 class="study-pomo-title">Pomodoro</h1>
+    <p class="study-pomo-phase" id="pomo-phase">Focus</p>
+    <p class="study-pomo-time" id="pomo-display">25:00</p>
+    <div class="study-pomo-presets">
+      <button type="button" class="study-player-btn study-player-btn--ghost" data-min="25">25 / 5</button>
+      <button type="button" class="study-player-btn study-player-btn--ghost" data-min="50">50 / 10</button>
+      <button type="button" class="study-player-btn study-player-btn--ghost" data-min="15">15 / 3</button>
+    </div>
+    <div class="study-pomo-actions">
+      <button type="button" class="study-player-btn study-player-btn--primary" id="pomo-start">Start</button>
+      <button type="button" class="study-player-btn study-player-btn--ghost" id="pomo-pause" hidden>Pause</button>
+      <button type="button" class="study-player-btn study-player-btn--ghost" id="pomo-reset">Reset</button>
+    </div>
+    <p class="study-pomo-hint">One focus block, then a short break. Repeat.</p>
+  </main>
+  <script>
+    (function () {
+      var workLen = 25 * 60;
+      var breakLen = 5 * 60;
+      var phase = 'work';
+      var left = workLen;
+      var timer = null;
+      var phaseEl = document.getElementById('pomo-phase');
+      var disp = document.getElementById('pomo-display');
+      var startB = document.getElementById('pomo-start');
+      var pauseB = document.getElementById('pomo-pause');
+      var resetB = document.getElementById('pomo-reset');
+
+      function fmt(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return m + ':' + String(s).padStart(2, '0');
+      }
+
+      function show() {
+        disp.textContent = fmt(left);
+        phaseEl.textContent = phase === 'work' ? 'Focus' : 'Break';
+      }
+
+      function tick() {
+        if (left <= 0) {
+          clearInterval(timer);
+          timer = null;
+          phase = phase === 'work' ? 'break' : 'work';
+          left = phase === 'work' ? workLen : breakLen;
+          show();
+          try {
+            if (window.AudioContext || window.webkitAudioContext) {
+              var ctx = new (window.AudioContext || window.webkitAudioContext)();
+              var o = ctx.createOscillator();
+              var g = ctx.createGain();
+              o.connect(g);
+              g.connect(ctx.destination);
+              o.frequency.value = phase === 'work' ? 523 : 392;
+              g.gain.value = 0.08;
+              o.start();
+              o.stop(ctx.currentTime + 0.15);
+            }
+          } catch (_) {}
+          startB.hidden = false;
+          pauseB.hidden = true;
+          return;
+        }
+        left--;
+        show();
+      }
+
+      function setPreset(workMin, breakMin) {
+        workLen = workMin * 60;
+        breakLen = breakMin * 60;
+        phase = 'work';
+        left = workLen;
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        startB.hidden = false;
+        pauseB.hidden = true;
+        show();
+      }
+
+      document.querySelectorAll('[data-min]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var w = parseInt(b.getAttribute('data-min'), 10);
+          if (w === 25) setPreset(25, 5);
+          else if (w === 50) setPreset(50, 10);
+          else if (w === 15) setPreset(15, 3);
+        });
+      });
+
+      startB.addEventListener('click', function () {
+        if (timer) return;
+        timer = setInterval(tick, 1000);
+        startB.hidden = true;
+        pauseB.hidden = false;
+      });
+
+      pauseB.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        startB.hidden = false;
+        pauseB.hidden = true;
+      });
+
+      resetB.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        phase = 'work';
+        left = workLen;
+        startB.hidden = false;
+        pauseB.hidden = true;
+        show();
+      });
+
+      show();
+    })();
+  </script>
+</body>
+</html>

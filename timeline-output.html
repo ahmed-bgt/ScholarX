@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Timeline — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-timeline-page" id="tl-root"></main>
+  <script>
+    (function () {
+      var KEY = 'striv-timeline-output';
+      var root = document.getElementById('tl-root');
+      var raw = sessionStorage.getItem(KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      if (!data || !Array.isArray(data.events) || !data.events.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No timeline found. Build one from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      var title = data.title || 'Timeline';
+      var html =
+        '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+        '<h1 class="study-timeline-title">' +
+        esc(title) +
+        '</h1>' +
+        '<ol class="study-timeline-list">';
+
+      data.events.forEach(function (ev) {
+        if (!ev || typeof ev !== 'object') return;
+        var when = ev.when != null ? String(ev.when) : ev.date != null ? String(ev.date) : '';
+        var head = ev.headline != null ? String(ev.headline) : ev.title != null ? String(ev.title) : '';
+        var det = ev.detail != null ? String(ev.detail) : ev.text != null ? String(ev.text) : '';
+        html +=
+          '<li class="study-timeline-item"><span class="study-timeline-when">' +
+          esc(when) +
+          '</span><span class="study-timeline-head">' +
+          esc(head) +
+          '</span><p class="study-timeline-detail">' +
+          esc(det) +
+          '</p></li>';
+      });
+
+      html +=
+        '</ol><div class="study-player-actions" style="margin-top:1.5rem">' +
+        '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to tools</a>' +
+        '</div>';
+      root.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Study with me — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close</a>
+      </div>
+    </div>
+  </header>
+  <main class="study-player-page study-swm-page">
+    <a href="members.html#tools" class="study-player-back">← Study tools</a>
+    <h1 class="study-swm-title">Study with me</h1>
+    <p class="study-swm-sub">Ambient focus room — timer + optional background stream.</p>
+    <div class="study-swm-embed-wrap">
+      <iframe
+        class="study-swm-iframe"
+        title="Ambient study stream"
+        src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0&modestbranding=1"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+    <p class="study-swm-note">Replace the stream in the URL with your own playlist if you prefer. Mute here or in the player.</p>
+    <div class="study-swm-pomo">
+      <p class="study-pomo-phase" id="swm-phase">Focus</p>
+      <p class="study-pomo-time" id="swm-display">25:00</p>
+      <div class="study-pomo-actions">
+        <button type="button" class="study-player-btn study-player-btn--primary" id="swm-start">Start 25 min</button>
+        <button type="button" class="study-player-btn study-player-btn--ghost" id="swm-pause" hidden>Pause</button>
+        <button type="button" class="study-player-btn study-player-btn--ghost" id="swm-reset">Reset</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var workLen = 25 * 60;
+      var breakLen = 5 * 60;
+      var phase = 'work';
+      var left = workLen;
+      var timer = null;
+      var phaseEl = document.getElementById('swm-phase');
+      var disp = document.getElementById('swm-display');
+      var startB = document.getElementById('swm-start');
+      var pauseB = document.getElementById('swm-pause');
+      var resetB = document.getElementById('swm-reset');
+
+      function fmt(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return m + ':' + String(s).padStart(2, '0');
+      }
+
+      function show() {
+        disp.textContent = fmt(left);
+        phaseEl.textContent = phase === 'work' ? 'Focus (25)' : 'Break (5)';
+      }
+
+      function tick() {
+        if (left <= 0) {
+          clearInterval(timer);
+          timer = null;
+          phase = phase === 'work' ? 'break' : 'work';
+          left = phase === 'work' ? workLen : breakLen;
+          show();
+          startB.hidden = false;
+          pauseB.hidden = true;
+          return;
+        }
+        left--;
+        show();
+      }
+
+      startB.addEventListener('click', function () {
+        if (timer) return;
+        timer = setInterval(tick, 1000);
+        startB.hidden = true;
+        pauseB.hidden = false;
+      });
+      pauseB.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        startB.hidden = false;
+        pauseB.hidden = true;
+      });
+      resetB.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        phase = 'work';
+        left = workLen;
+        startB.hidden = false;
+        pauseB.hidden = true;
+        show();
+      });
+      show();
+    })();
+  </script>
+</body>
+</html>

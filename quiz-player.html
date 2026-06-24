@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Quiz — Scholar X</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="stylesheet" href="index-landing.css" />
+  <link rel="stylesheet" href="study-players.css" />
+</head>
+<body class="landing-scholarx">
+  <header class="landing-nav">
+    <div class="landing-nav__inner">
+      <a href="members.html#tools" class="landing-nav__brand" aria-label="Scholar X — back to tools">
+        <img src="scholarx logo white.png" alt="" class="landing-nav__logo-img brand-logo-img" width="40" height="40" decoding="async" />
+        <span>Scholar X</span>
+      </a>
+      <div class="landing-nav__cta">
+        <a href="members.html#tools" class="landing-btn-pill landing-btn-pill--white">Close quiz</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="study-player-page" id="quiz-root">
+    <p class="study-player-empty">Loading…</p>
+  </main>
+
+  <script>
+    (function () {
+      var SESSION_KEY = 'striv-quiz-player';
+      var root = document.getElementById('quiz-root');
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      var data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+      if (!data || !Array.isArray(data.questions) || !data.questions.length) {
+        root.innerHTML =
+          '<p class="study-player-empty">No quiz found. Generate one from <a href="members.html#tools" style="color:#fff;text-decoration:underline">Study tools</a>.</p>';
+        return;
+      }
+
+      var qs = data.questions;
+      var ix = 0;
+      var correctCount = 0;
+      var answered = false;
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderQuestion() {
+        answered = false;
+        var q = qs[ix];
+        var n = qs.length;
+        var html =
+          '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+          '<p class="study-player-progress">Question ' +
+          (ix + 1) +
+          ' of ' +
+          n +
+          '</p>' +
+          '<p class="study-player-stem">' +
+          esc(q.question) +
+          '</p>' +
+          '<div class="study-player-choices" id="quiz-choices" role="radiogroup"></div>' +
+          '<p class="study-player-feedback" id="quiz-feedback" aria-live="polite"></p>' +
+          '<div class="study-player-actions">' +
+          '<button type="button" class="study-player-btn study-player-btn--primary" id="quiz-next" disabled>' +
+          (ix + 1 >= n ? 'See results' : 'Next question') +
+          '</button>' +
+          '</div>';
+
+        root.innerHTML = html;
+        var wrap = document.getElementById('quiz-choices');
+        var correct = parseInt(q.correctIndex, 10);
+        if (correct !== correct || correct < 0 || correct > 3) correct = 0;
+
+        q.choices.forEach(function (c, ci) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'study-player-choice';
+          btn.setAttribute('data-choice', String(ci));
+          btn.textContent = c;
+          btn.addEventListener('click', function () {
+            if (answered) return;
+            answered = true;
+            var isCorrect = ci === correct;
+            if (isCorrect) correctCount++;
+            wrap.querySelectorAll('.study-player-choice').forEach(function (b) {
+              b.disabled = true;
+              var bi = parseInt(b.getAttribute('data-choice'), 10);
+              b.classList.remove('is-correct', 'is-wrong');
+              if (bi === correct) b.classList.add('is-correct');
+              else if (bi === ci) b.classList.add('is-wrong');
+            });
+            var fb = document.getElementById('quiz-feedback');
+            if (fb) {
+              fb.textContent = isCorrect ? 'Correct.' : 'Incorrect — correct answer is highlighted.';
+              fb.className =
+                'study-player-feedback ' + (isCorrect ? 'study-player-feedback--ok' : 'study-player-feedback--bad');
+            }
+            var nx = document.getElementById('quiz-next');
+            if (nx) nx.disabled = false;
+          });
+          wrap.appendChild(btn);
+        });
+
+        document.getElementById('quiz-next').addEventListener('click', function () {
+          if (!answered) return;
+          ix++;
+          if (ix >= qs.length) renderResults();
+          else renderQuestion();
+        });
+      }
+
+      function renderResults() {
+        var pct = qs.length ? Math.round((100 * correctCount) / qs.length) : 0;
+        root.innerHTML =
+          '<a href="members.html#tools" class="study-player-back">← Study tools</a>' +
+          '<div class="study-player-results">' +
+          '<h1>Quiz complete</h1>' +
+          '<p class="study-player-score">' +
+          correctCount +
+          ' / ' +
+          qs.length +
+          '</p>' +
+          '<p class="study-player-sub">You scored ' +
+          pct +
+          '%</p>' +
+          '<div class="study-player-actions" style="justify-content:center">' +
+          '<a href="members.html#tools" class="study-player-btn study-player-btn--primary" style="text-decoration:none">Back to home</a>' +
+          '</div></div>';
+      }
+
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
